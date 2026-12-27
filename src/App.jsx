@@ -32,7 +32,7 @@ function ProfilePhoto() {
       ) : (
         <img src={profile.photo} alt="Pragun Sharma" width="640" height="640" onError={() => setFailed(true)} />
       )}
-      <span className="profile-caption mono">PROFILE / 01</span>
+      <span className="profile-caption mono">PROFILE</span>
     </div>
   );
 }
@@ -145,33 +145,33 @@ function App() {
         </section>
 
         <section className="section-wrap content-section about-section" id="about">
-          <Reveal className="section-intro"><p className="mono section-kicker">01 / ABOUT</p><h2>Built between theory and practice.</h2></Reveal>
+          <Reveal className="section-intro"><p className="mono section-kicker">ABOUT</p><h2>Built between theory and practice.</h2></Reveal>
           <Reveal className="about-copy"><p>{profile.bio}</p><p className="about-note">I care about clear systems, honest metrics and software that can be explained in plain language.</p></Reveal>
         </section>
 
         <section className="section-wrap content-section" id="experience">
-          <Reveal className="section-intro"><p className="mono section-kicker">02 / EXPERIENCE</p><h2>Where I&apos;ve worked.</h2></Reveal>
+          <Reveal className="section-intro"><p className="mono section-kicker">EXPERIENCE</p><h2>Where I&apos;ve worked.</h2></Reveal>
           <div className="timeline">{profile.experience.map((item) => <Reveal className="timeline-item" key={item.company}><span className="timeline-dot" /><div><p className="mono">{item.dates}</p><h3>{item.company}</h3><strong>{item.role}</strong><p>{item.details}</p></div></Reveal>)}</div>
           <div className="certificates"><p className="mono section-kicker">CERTIFICATIONS</p>{profile.certificates.map(([date, title]) => <Reveal className="thin-row" key={title}><span className="mono">{date}</span><strong>{title}</strong></Reveal>)}<p className="mono section-kicker achievement-heading">ACHIEVEMENTS</p>{profile.achievements.map((achievement) => <Reveal className="achievement-line" key={achievement}><p>{achievement}</p></Reveal>)}</div>
         </section>
 
         <section className="section-wrap content-section projects-section" id="projects">
-          <Reveal className="section-intro"><p className="mono section-kicker">03 / PROJECTS</p><h2>Selected work.</h2><p>Systems, experiments and applications built around useful outcomes.</p></Reveal>
-          <div className="project-grid">{profile.projects.map((project, index) => <Reveal className="project-card" key={project.title}><div className="project-art" aria-hidden="true"><span className="mono">{String(index + 1).padStart(2, '0')}</span><i /></div><div className="project-meta"><span className="mono">{project.year}</span><span className="mono">PROJECT / {String(index + 1).padStart(2, '0')}</span></div><h3>{project.title}</h3><strong>{project.result}</strong><p>{project.summary}</p><div className="project-tags">{project.tags.map((tag) => <span className="mono" key={tag}>{tag}</span>)}</div><div className="project-links">{project.repo ? <a href={project.repo} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" /></a> : <span className="mono unavailable">Repository link not provided</span>}{project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live demo <Icon name="arrow" /></a>}</div></Reveal>)}</div>
+          <Reveal className="section-intro"><p className="mono section-kicker">PROJECTS</p><h2>Selected work.</h2><p>Systems, experiments and applications built around useful outcomes.</p></Reveal>
+          <div className="project-grid">{profile.projects.map((project) => <Reveal className="project-card" key={project.title}><div className="project-art" aria-hidden="true"><i /></div><div className="project-meta"><span className="mono">{project.year}</span></div><h3>{project.title}</h3><strong>{project.result}</strong><p>{project.summary}</p><div className="project-tags">{project.tags.map((tag) => <span className="mono" key={tag}>{tag}</span>)}</div><div className="project-links">{project.repo ? <a href={project.repo} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" /></a> : <span className="mono unavailable">Repository link not provided</span>}{project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live demo <Icon name="arrow" /></a>}</div></Reveal>)}</div>
         </section>
 
         <section className="section-wrap content-section skills-section" id="skills">
-          <Reveal className="section-intro"><p className="mono section-kicker">04 / SKILLS</p><h2>Technical Arsenal.</h2><p>Technologies, tools and concepts I use to build intelligent applications.</p></Reveal>
+          <Reveal className="section-intro"><p className="mono section-kicker">SKILLS</p><h2>Technical Arsenal.</h2><p>Technologies, tools and concepts I use to build intelligent applications.</p></Reveal>
           <div className="skills-block">{Object.entries(profile.skills).map(([group, skills]) => <Reveal className="skill-group" key={group}><h3>{group}</h3><div>{skills.map((skill) => <span key={skill}>{skill}</span>)}</div></Reveal>)}</div>
         </section>
 
         <section className="section-wrap content-section education-section" id="education">
-          <Reveal className="section-intro"><p className="mono section-kicker">05 / EDUCATION</p><h2>Learning in public.</h2></Reveal>
+          <Reveal className="section-intro"><p className="mono section-kicker">EDUCATION</p><h2>Learning in public.</h2></Reveal>
           <div className="education-list">{profile.education.map(([school, degree, details]) => <Reveal className="education-row" key={school}><span className="mono">{details}</span><h3>{degree}</h3><p>{school}</p></Reveal>)}</div>
         </section>
 
         <section className="section-wrap content-section contact-section" id="contact">
-          <Reveal className="section-intro"><p className="mono section-kicker">06 / CONTACT</p><h2>Let&apos;s build something.</h2><p>Open to useful problems, thoughtful collaborators and new conversations.</p></Reveal>
+          <Reveal className="section-intro"><p className="mono section-kicker">CONTACT</p><h2>Let&apos;s build something.</h2><p>Open to useful problems, thoughtful collaborators and new conversations.</p></Reveal>
           <div className="contact-grid"><div className="contact-links"><a href={mailto}>Email <Icon name="arrow" /></a><a href={profile.github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" /></a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="arrow" /></a><a href="/Pragun_Sharma_Resume.pdf" download="Pragun_Sharma_Resume.pdf">Resume <Icon name="arrow" /></a></div><form className="contact-form" onSubmit={submitForm}><label>Name<input name="name" required autoComplete="name" /></label><label>Email<input name="email" type="email" required autoComplete="email" /></label><label>Message<textarea name="message" rows="5" required /></label><input className="honeypot" name="website" tabIndex="-1" autoComplete="off" /><button disabled={formState.status === 'sending'} type="submit">{formState.status === 'sending' ? 'Sending...' : 'Send message'} <Icon name="arrow" /></button><p className={`form-message ${formState.status}`}>{formState.message}</p></form></div>
         </section>
       </main>
