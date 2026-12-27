@@ -32,7 +32,6 @@ function ProfilePhoto() {
       ) : (
         <img src={profile.photo} alt="Pragun Sharma" width="640" height="640" onError={() => setFailed(true)} />
       )}
-      <span className="profile-caption mono">PROFILE</span>
     </div>
   );
 }
